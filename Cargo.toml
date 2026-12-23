@@ -1,0 +1,42 @@
+[package]
+name = "tourism_transport_rs"
+version = "1.0.0"
+edition = "2021"
+
+[dependencies]
+axum = { version = "0.7", features = ["multipart", "macros"] }
+tokio = { version = "1", features = ["full"] }
+tower-http = { version = "0.5", features = ["fs", "trace", "compression-gzip"] }
+tower-sessions = "0.13"
+tower-sessions-sqlx-store = { version = "0.14", features = ["postgres"] }
+
+sqlx = { version = "0.8", default-features = false, features = ["runtime-tokio", "tls-rustls", "postgres", "chrono", "rust_decimal", "json", "migrate", "macros"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+chrono = { version = "0.4", features = ["serde"] }
+time = "0.3"
+rust_decimal = { version = "1", features = ["serde-float"] }
+rust_decimal_macros = "1"
+
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls"] }
+scraper = "0.21"
+regex = "1"
+
+calamine = { version = "0.32", features = ["dates"] }
+rust_xlsxwriter = "0.79"
+base64 = "0.22"
+
+lettre = { version = "0.11", default-features = false, features = ["tokio1-rustls-tls", "smtp-transport", "builder"] }
+argon2 = "0.5"
+rand = "0.8"
+thiserror = "2"
+anyhow = "1"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+dotenvy = "0.15"
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+strip = true
